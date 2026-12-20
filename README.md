@@ -24,7 +24,9 @@ npm run preview  # serves dist/ locally
 | `src/assets/screenshots/` | App screenshots. Most are copied from `docs/screenshots/v1.0.0` in the Elephant repo. `sign-in`, `sign-in-dark`, `server` and `appearance` were captured from the v1.0.0 release APK on an Android emulator |
 | `src/assets/upcoming/` | Planned screens exported from the Figma design, shown in the "What's next" section |
 | `public/` | Favicon, share image, `_headers` for Cloudflare |
-| `worker/` | The Cloudflare Worker that splits `/api` from the site |
+| `worker/` | The Worker that passes `/api` to the server |
+| `wrangler.jsonc` | Cloudflare config: static assets, the `/api` rule and the route |
+| `.github/workflows/` | Build on every change, deploy on `main` |
 
 The page lists only what works in the released app. Before a release changes that, update `src/data/site.ts` and the platform chips in `src/components/Hero.astro`. When 2.0.0 ships, replace the screenshots.
 
@@ -32,45 +34,38 @@ The "What's next" section is planned work, not shipped work. Its cards come from
 
 ## Deploy to Cloudflare
 
-The site is a Cloudflare Pages project. A small Worker in front of `elephant.commandlinecoding.in` sends `/api` to the Elephant server and everything else to Pages. That host already serves the API, so the Worker keeps both on one address.
+One Cloudflare Worker, `elephant-landing`, serves the whole of `elephant.commandlinecoding.in`. It is set up in `wrangler.jsonc`:
 
-### 1. Create the Pages project
+- The built site in `dist/` is served as static assets.
+- Requests to `/api` and `/api/...` wake `worker/index.js`, which passes them straight to the Elephant server. The DNS record keeps pointing at the server.
 
-In the Cloudflare dashboard, go to **Workers & Pages**, then **Create**, then **Pages**, then **Connect to Git**. Pick `CommandLineCoding/Elephant-landing` (install the Cloudflare Pages GitHub app on the organisation if it asks). Use these settings:
+GitHub Actions builds and deploys it (`.github/workflows/deploy.yml`). Pull requests only build. A push to `main` builds and then runs `wrangler deploy`.
 
-| Setting | Value |
-| --- | --- |
-| Project name | `elephant-landing` |
-| Production branch | `main` |
-| Framework preset | Astro |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `SITE_URL` = `https://elephant.commandlinecoding.in` |
+### One-time setup
 
-The Node version comes from `.node-version`. After the first build the site is live at `https://elephant-landing.pages.dev`. Every merge to `main` deploys again, and every pull request gets a preview address.
+1. **Create an API token.** In Cloudflare, go to **My Profile**, then **API Tokens**, then **Create Token**, and use the **Edit Cloudflare Workers** template. Set Account Resources to your account and Zone Resources to the `commandlinecoding.in` zone. The token needs permission to edit Workers and Workers routes.
+2. **Add two repository secrets** to `CommandLineCoding/Elephant-landing` (Settings, then Secrets and variables, then Actions):
+   - `CLOUDFLARE_API_TOKEN`: the token from step 1.
+   - `CLOUDFLARE_ACCOUNT_ID`: your account ID, which is in the dashboard address and on the Workers overview page.
+3. **Turn off Cloudflare's own Git build** if the Worker was created from the dashboard with a connected repository. Open the Worker, go to **Settings**, then **Builds**, and disconnect the repository, so only GitHub Actions deploys.
+4. **Merge to `main`.** The first deploy takes over the route `elephant.commandlinecoding.in/*`.
+5. In the dashboard, open the Worker, go to **Settings**, then **Domains & Routes**, and set the failure mode of the route to **Fail open**. If the Worker ever errors, requests go straight to the server and the API stays up.
 
-`SITE_URL` sets the canonical URL, the sitemap, `robots.txt` and the share card.
-
-### 2. Add the Worker
-
-Do not add `elephant.commandlinecoding.in` as a custom domain on the Pages project. The Worker serves that address, and the DNS record keeps pointing at the server.
-
-```sh
-cd worker
-npx wrangler login
-npx wrangler deploy
-```
-
-`worker/wrangler.toml` has the route `elephant.commandlinecoding.in/*`. If the Pages project has another name, change `PAGES_HOST` there first. Then, in the dashboard, open the Worker, go to **Settings**, then **Domains & Routes**, and set the failure mode of the route to **Fail open**. If the Worker ever errors, requests then go straight to the server, so the API stays up.
-
-### 3. Check it
+### Check it
 
 ```sh
 curl -I https://elephant.commandlinecoding.in/api/health   # still answers from the server
-curl -I https://elephant.commandlinecoding.in/             # now the landing page
+curl -I https://elephant.commandlinecoding.in/             # the landing page
 ```
 
 To undo it, delete the route in the dashboard. `/` goes back to the server and the API is untouched.
+
+### Run the same build by hand
+
+```sh
+npm run build
+npx wrangler deploy --dry-run   # checks the config without logging in or deploying
+```
 
 ## Licence
 

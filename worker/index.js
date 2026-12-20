@@ -1,29 +1,16 @@
-// Sits in front of elephant.commandlinecoding.in.
+// Runs in front of elephant.commandlinecoding.in.
 //   /api and /api/...  go straight to the Elephant server, unchanged.
-//   everything else    is served by the Cloudflare Pages site.
+//   everything else    is the static site in dist/ (served by Workers assets).
+//
+// wrangler.jsonc only wakes this script for /api, so the site itself is served
+// without invoking it. The check below is a safety net.
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-
-    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
+      // A route (not a custom domain) sends this to the origin the DNS record points at.
       return fetch(request);
     }
-
-    const publicHost = url.host;
-    url.hostname = env.PAGES_HOST;
-    const response = await fetch(new Request(url, request), { redirect: 'manual' });
-
-    // Keep redirects on the public address instead of the pages.dev one.
-    const location = response.headers.get('Location');
-    if (location) {
-      const target = new URL(location, url);
-      if (target.hostname === env.PAGES_HOST) {
-        target.host = publicHost;
-        const headers = new Headers(response.headers);
-        headers.set('Location', target.href);
-        return new Response(response.body, { status: response.status, headers });
-      }
-    }
-    return response;
+    return env.ASSETS.fetch(request);
   },
 };
