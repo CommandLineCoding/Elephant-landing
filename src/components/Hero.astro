@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import signIn from '../assets/hero/phone-signin.png';
+import signIn from '../assets/screenshots/sign-in-dark.png';
 import groupChat from '../assets/screenshots/10-group-chat-dark.png';
 import { links, nav, version } from '../data/site';
 
@@ -77,16 +77,17 @@ const platforms = [
       </div>
 
       <div class="hero__phones">
-        <Image
-          class="hero__signin"
-          src={signIn}
-          alt="The Elephant sign-in screen, with fields for a username and password and the server address at the bottom"
-          width={246}
-          loading="eager"
-          widths={[246, 492, 738]}
-          sizes="246px"
-          format="webp"
-        />
+        <div class="phone hero__signin">
+          <Image
+            src={signIn}
+            alt="The Elephant sign-in screen in dark mode, with username and password fields, Google and GitHub buttons, and a link to an existing account"
+            width={234}
+            loading="eager"
+            widths={[234, 468]}
+            sizes="234px"
+            format="webp"
+          />
+        </div>
         <div class="phone hero__group">
           <Image
             src={groupChat}
@@ -228,7 +229,7 @@ const platforms = [
   .chip--live .chip__status { color: var(--secure); }
 
   .hero__phones { display: flex; justify-content: center; align-items: flex-start; gap: 28px; }
-  .hero__signin { display: none; width: 246px; height: auto; flex: none; }
+  .hero__signin { display: none; flex: none; width: 246px; }
   .hero__group { flex: none; width: 246px; }
 
   @media (min-width: 640px) {
