@@ -1,0 +1,10 @@
+---
+import logo from '../assets/logo.svg';
+
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<img src={logo.src} width={size} height={size} alt="" aria-hidden="true" />
