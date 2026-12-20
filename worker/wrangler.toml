@@ -1,0 +1,11 @@
+name = "elephant-edge"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Change PAGES_HOST if the Pages project has a different name.
+[vars]
+PAGES_HOST = "elephant-landing.pages.dev"
+
+[[routes]]
+pattern = "elephant.commandlinecoding.in/*"
+zone_name = "commandlinecoding.in"
