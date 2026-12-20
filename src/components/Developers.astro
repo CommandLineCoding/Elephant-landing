@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { devLinks, stack } from '../data/site';
+---
+
+<section class="section section--subtle" id="developers" aria-labelledby="dev-title">
+  <div class="section__inner">
+    <div class="section-head">
+      <p class="eyebrow">For developers</p>
+      <h2 class="h2" id="dev-title">Built in the open. Help build it.</h2>
+      <p class="lead">You don’t need to know cryptography to help. Pick an issue, read CONTRIBUTING.md and open a pull request.</p>
+    </div>
+    <ul class="stack" aria-label="Built with">
+      {stack.map((name) => <li>{name}</li>)}
+    </ul>
+    <ul class="grid" style="--card-min: 340px">
+      {devLinks.map((item) => (
+        <li>
+          <a class="card card--link" href={item.href}>
+            <span class="icon-tile"><Icon name={item.icon} /></span>
+            <h3 class="h3">{item.title}</h3>
+            <p>{item.body}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+  .stack li {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    font: 500 14px/1.6 var(--font-mono);
+  }
+</style>

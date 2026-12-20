@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { promises } from '../data/site';
+---
+
+<section class="section" aria-labelledby="promise-title">
+  <div class="section__inner">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2 class="h2" id="promise-title">Built so the server can’t read your messages.</h2>
+    </div>
+    <ul class="grid" style="--card-min: 260px">
+      {promises.map((item) => (
+        <li class="card">
+          <span class="icon-tile"><Icon name={item.icon} /></span>
+          <h3 class="promise-word">{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .promise-word {
+    font-size: var(--fs-promise);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+</style>

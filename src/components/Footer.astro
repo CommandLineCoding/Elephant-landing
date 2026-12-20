@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { footerColumns } from '../data/site';
+---
+
+<footer class="footer dark">
+  <div class="footer__inner">
+    <div class="footer__columns">
+      <div class="footer__brand">
+        <p class="footer__name"><Logo size={32} /><span>Elephant</span></p>
+        <p class="footer__tag">A private, open-source messenger you can run yourself.</p>
+      </div>
+      {footerColumns.map((col) => (
+        <nav aria-label={col.title}>
+          <h2 class="footer__title">{col.title}</h2>
+          <ul>
+            {col.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <hr />
+    <p class="footer__legal">
+      Elephant is free software under the AGPL-3.0 licence. Made by CommandLineCoding. Security reports go through SECURITY.md on GitHub.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    padding: 72px var(--pad) 40px;
+  }
+  .footer__inner { max-width: var(--content); margin-inline: auto; display: flex; flex-direction: column; gap: 40px; }
+  .footer__columns { display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .footer__brand { width: 280px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .footer__name { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .footer__tag { color: var(--text-secondary); }
+  .footer__title { font-size: 16px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; }
+  nav ul { display: flex; flex-direction: column; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-secondary); }
+  nav a:hover { color: var(--text-primary); }
+  hr { width: 100%; margin: 0; border: 0; height: 1px; background: var(--border); }
+  .footer__legal { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text-muted); }
+</style>
