@@ -1,24 +1,28 @@
 ---
-import Icon from './Icon.astro';
-import { features } from '../data/site';
+import { featureGroups } from '../data/site';
 ---
 
 <section class="section" id="features" aria-labelledby="features-title">
   <div class="section__inner">
     <div class="section-head">
-      <p class="eyebrow">Works today</p>
       <h2 class="h2" id="features-title">Everything on this list is in version 1.0.0</h2>
       <p class="lead">No promises here. Planned features live on the roadmap.</p>
     </div>
-    <ul class="grid" style="--card-min: 340px">
-      {features.map((item) => (
-        <li class="card">
-          <span class="icon-tile"><Icon name={item.icon} /></span>
-          <h3 class="h3">{item.title}</h3>
-          <p>{item.body}</p>
-        </li>
+    <div class="groups">
+      {featureGroups.map((group) => (
+        <section class="group">
+          <h3 class="group__title">{group.title}</h3>
+          <dl>
+            {group.items.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd>{item.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       ))}
-    </ul>
+    </div>
     <p class="roadmap-note">
       <span>Wondering what comes next?</span>
       <a class="link" href="#roadmap">See what’s planned →</a>
@@ -27,6 +31,14 @@ import { features } from '../data/site';
 </section>
 
 <style>
+  .groups { display: grid; grid-template-columns: 1fr; }
+  .group { padding: 32px 0; border-top: 1px solid var(--border); }
+  .group:first-child { padding-top: 0; border-top: 0; }
+  .group__title { margin-bottom: 20px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text-secondary); }
+  dl { display: flex; flex-direction: column; gap: 22px; }
+  dt { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  dd { margin: 4px 0 0; color: var(--text-secondary); }
+
   .roadmap-note {
     display: flex;
     flex-wrap: wrap;
@@ -34,5 +46,12 @@ import { features } from '../data/site';
     gap: 0 8px;
     margin-top: 40px;
     color: var(--text-secondary);
+  }
+
+  @media (min-width: 900px) {
+    .groups { grid-template-columns: repeat(3, 1fr); }
+    .group { padding: 0 32px; border-top: 0; border-left: 1px solid var(--border); }
+    .group:first-child { padding-left: 0; border-left: 0; }
+    .group:last-child { padding-right: 0; }
   }
 </style>
