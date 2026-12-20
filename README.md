@@ -21,7 +21,7 @@ npm run preview  # serves dist/ locally
 | `src/components/` | Hero, Promise, Screenshots, Features, GetStarted, Developers, Footer |
 | `src/data/site.ts` | Copy, feature lists, the roadmap milestones and every link to GitHub |
 | `src/styles/global.css` | Colour tokens, type scale and shared styles |
-| `src/assets/screenshots/` | App screenshots, copied from `docs/screenshots/v1.0.0` in the Elephant repo |
+| `src/assets/screenshots/` | App screenshots. Most are copied from `docs/screenshots/v1.0.0` in the Elephant repo. `sign-in`, `sign-in-dark`, `server` and `appearance` were captured from the v1.0.0 release APK on an Android emulator |
 | `src/assets/upcoming/` | Planned screens exported from the Figma design, shown in the "What's next" section |
 | `public/` | Favicon, share image, `_headers` for Cloudflare |
 

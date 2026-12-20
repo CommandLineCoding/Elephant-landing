@@ -1,16 +1,25 @@
 ---
 import { Image } from 'astro:assets';
+import signIn from '../assets/screenshots/sign-in.png';
+import call from '../assets/screenshots/08-call-on-the-linked-phone.png';
+import server from '../assets/screenshots/server.png';
+import appearance from '../assets/screenshots/appearance.png';
+import tablet from '../assets/screenshots/12-tablet.png';
 import chatList from '../assets/screenshots/11-chat-list.png';
 import group from '../assets/screenshots/09-group-chat.png';
 import devices from '../assets/screenshots/02-linked-devices.png';
 import safety from '../assets/screenshots/04-safety-number-per-device.png';
 
-// Captions and alt text come from the README.
+// Captions and alt text follow the README where it has them.
 const shots = [
+  { src: signIn, caption: 'Sign in with a username, Google or GitHub' },
   { src: chatList, caption: 'Chats, groups and your status' },
   { src: group, caption: 'An encrypted group chat' },
+  { src: call, caption: 'A call answered on the linked phone' },
   { src: devices, caption: 'Linked devices' },
   { src: safety, caption: 'A safety number for each device' },
+  { src: server, caption: 'Use Elephant Cloud or your own server' },
+  { src: appearance, caption: 'Themes, wallpapers and text size' },
 ];
 ---
 
@@ -40,6 +49,17 @@ const shots = [
         </li>
       ))}
     </ul>
+    <figure class="tablet">
+      <Image
+        src={tablet}
+        alt="A group chat on a tablet, with the chat list beside the open chat"
+        width={840}
+        widths={[420, 840, 1200]}
+        sizes="(min-width: 900px) 600px, 100vw"
+        format="webp"
+      />
+      <figcaption>A group chat on a tablet</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -52,6 +72,9 @@ const shots = [
   }
   figure { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 246px; }
   figcaption { text-align: center; color: var(--text-secondary); font-size: 15px; line-height: 1.3; }
+
+  .tablet { width: min(100%, 600px); margin: 56px auto 0; gap: 14px; }
+  .tablet img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--phone-shadow); }
 
   @media (max-width: 599px) {
     .shots {
