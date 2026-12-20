@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Promise from '../components/Promise.astro';
+import Screenshots from '../components/Screenshots.astro';
+import Features from '../components/Features.astro';
+import Roadmap from '../components/Roadmap.astro';
+import GetStarted from '../components/GetStarted.astro';
+import Developers from '../components/Developers.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Elephant: a private, open-source messenger you can self-host"
+  description="Elephant is a free, open-source messenger. Chats and calls are end-to-end encrypted with the Signal Protocol, there is no phone number to sign up, and you can run your own server."
+>
+  <Hero />
+  <main>
+    <Promise />
+    <Screenshots />
+    <Features />
+    <Roadmap />
+    <GetStarted />
+    <Developers />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,173 @@
+---
+import windowDots from '../assets/icons/window.svg';
+import { links } from '../data/site';
+
+const steps = [
+  {
+    n: 1,
+    title: 'Download the app',
+    body: 'Get the Android APK from GitHub Releases. There is one build for every phone, and smaller builds for each phone type.',
+    link: 'Open GitHub Releases →',
+    href: links.releases,
+  },
+  {
+    n: 2,
+    title: 'Sign up and start a chat',
+    body: 'Create an account with a username and password, or with Google or GitHub. The app uses the public server unless you pick your own.',
+    link: 'Read how to use it →',
+    href: links.readme,
+  },
+];
+---
+
+<section class="section start" aria-labelledby="start-title">
+  <div class="section__inner">
+    <div class="section-head">
+      <p class="eyebrow">Get started</p>
+      <h2 class="h2" id="start-title">Start chatting, or run your own server</h2>
+    </div>
+
+    <ol class="grid" style="--card-min: 420px">
+      {steps.map((step) => (
+        <li class="card">
+          <span class="step-number">{step.n}</span>
+          <h3 class="h3">{step.title}</h3>
+          <p>{step.body}</p>
+          <a class="link" href={step.href}>{step.link}</a>
+        </li>
+      ))}
+    </ol>
+
+    <div class="panel dark" id="self-host">
+      <div class="panel__copy">
+        <span class="step-number step-number--secure">3</span>
+        <h3 class="panel__title">Run your own server</h3>
+        <p class="panel__body">
+          One Docker Compose file starts PostgreSQL and the Elephant server. Containers run as an unprivileged user with a read-only filesystem, and the database stays on a private network.
+        </p>
+        <ul class="points">
+          <li>Put it behind Caddy or nginx for HTTPS.</li>
+          <li>Point the app at your server from the sign-in screen.</li>
+          <li>Turn on extra checks, like requiring encrypted groups, with one setting.</li>
+        </ul>
+        <a class="link" href={links.quickStart}>Read the self-hosting guide →</a>
+      </div>
+
+      <div class="code">
+        <div class="code__bar">
+          <img src={windowDots.src} width="42" height="20" alt="" aria-hidden="true" />
+          <button class="code__copy" type="button" data-copy aria-label="Copy the commands">Copy</button>
+        </div>
+        <pre><code id="selfhost-code"><span class="c"># Get the code</span>
+git clone https://github.com/commandlinecoding/elephant.git
+cd elephant
+
+<span class="c"># Fill in your settings</span>
+cp .env.example .env
+
+<span class="c"># Start PostgreSQL and the server</span>
+<span class="run">docker compose up -d</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const code = document.getElementById('selfhost-code');
+  if (button && code && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    });
+  }
+</script>
+
+<style>
+  .start { padding-top: 0; }
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--brand-on, #fff);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .step-number--secure { background: var(--secure); color: var(--brand-on); }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 24px;
+    padding: clamp(24px, calc(24px + (100vw - 390px) * 0.054), 48px);
+    border-radius: 24px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .panel__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+  .panel__title {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .panel__body { color: var(--text-secondary); }
+  .points { display: flex; flex-direction: column; gap: 10px; }
+  .points li { position: relative; padding-left: 16px; }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--secure);
+  }
+
+  .code {
+    min-width: 0;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-canvas);
+  }
+  .code__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .code__copy {
+    min-height: 44px;
+    padding: 4px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 500 13px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .code__copy[hidden] { display: none; }
+  .code__copy:hover { color: var(--text-primary); background: var(--bg-subtle); }
+  pre {
+    margin: 0;
+    overflow-x: auto;
+    font: 500 14px/1.6 var(--font-mono);
+    color: var(--text-primary);
+  }
+  pre code { font: inherit; }
+  .c { color: var(--text-muted); }
+  .run { color: var(--secure); }
+
+  @media (min-width: 900px) {
+    .panel { flex-direction: row; gap: 48px; }
+    .panel__copy, .code { flex: 1 1 0; }
+  }
+</style>

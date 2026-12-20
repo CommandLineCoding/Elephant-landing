@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { features } from '../data/site';
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="section__inner">
+    <div class="section-head">
+      <p class="eyebrow">Works today</p>
+      <h2 class="h2" id="features-title">Everything on this list is in version 1.0.0</h2>
+      <p class="lead">No promises here. Planned features live on the roadmap.</p>
+    </div>
+    <ul class="grid" style="--card-min: 340px">
+      {features.map((item) => (
+        <li class="card">
+          <span class="icon-tile"><Icon name={item.icon} /></span>
+          <h3 class="h3">{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="roadmap-note">
+      <span>Wondering what comes next?</span>
+      <a class="link" href="#roadmap">See what’s planned →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .roadmap-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    margin-top: 40px;
+    color: var(--text-secondary);
+  }
+</style>
