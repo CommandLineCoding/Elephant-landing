@@ -19,12 +19,15 @@ npm run preview  # serves dist/ locally
 | --- | --- |
 | `src/pages/index.astro` | The page, made of the section components |
 | `src/components/` | Hero, Promise, Screenshots, Features, GetStarted, Developers, Footer |
-| `src/data/site.ts` | Copy, feature lists and every link to GitHub |
+| `src/data/site.ts` | Copy, feature lists, the roadmap milestones and every link to GitHub |
 | `src/styles/global.css` | Colour tokens, type scale and shared styles |
 | `src/assets/screenshots/` | App screenshots, copied from `docs/screenshots/v1.0.0` in the Elephant repo |
+| `src/assets/upcoming/` | Planned screens exported from the Figma design, shown in the "What's next" section |
 | `public/` | Favicon, share image, `_headers` for Cloudflare |
 
 The page lists only what works in the released app. Before a release changes that, update `src/data/site.ts` and the platform chips in `src/components/Hero.astro`. When 2.0.0 ships, replace the screenshots.
+
+The "What's next" section is planned work, not shipped work. Its cards come from the milestones on GitHub. Update `roadmap` in `src/data/site.ts` when a milestone ships or changes, and drop its screen from the previews once the real one is in the app.
 
 ## Deploy to Cloudflare Pages
 
