@@ -1,5 +1,4 @@
 ---
-import windowDots from '../assets/icons/window.svg';
 import { links } from '../data/site';
 
 const steps = [
@@ -20,10 +19,9 @@ const steps = [
 ];
 ---
 
-<section class="section start" aria-labelledby="start-title">
+<section class="section" aria-labelledby="start-title">
   <div class="section__inner">
     <div class="section-head">
-      <p class="eyebrow">Get started</p>
       <h2 class="h2" id="start-title">Start chatting, or run your own server</h2>
     </div>
 
@@ -55,8 +53,8 @@ const steps = [
 
       <div class="code">
         <div class="code__bar">
-          <img src={windowDots.src} width="42" height="20" alt="" aria-hidden="true" />
-          <button class="code__copy" type="button" data-copy aria-label="Copy the commands">Copy</button>
+          <span class="code__label">Terminal</span>
+          <button class="code__copy" type="button" data-copy hidden aria-label="Copy the commands">Copy</button>
         </div>
         <pre><code id="selfhost-code"><span class="c"># Get the code</span>
 git clone https://github.com/commandlinecoding/elephant.git
@@ -75,22 +73,41 @@ cp .env.example .env
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-copy]');
   const code = document.getElementById('selfhost-code');
-  if (button && code && navigator.clipboard) {
+
+  // The commands only: no # comment lines, and no stray blank lines.
+  function commands(): string {
+    const lines = (code?.innerText ?? '').split('\n').filter((line) => !line.trim().startsWith('#'));
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.setAttribute('readonly', '');
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.appendChild(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      return ok;
+    }
+  }
+
+  if (button && code) {
     button.hidden = false;
     button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(code.innerText);
-        button.textContent = 'Copied';
-      } catch {
-        button.textContent = 'Press Ctrl+C';
-      }
+      button.textContent = (await copy(commands())) ? 'Copied' : 'Press Ctrl+C';
       setTimeout(() => (button.textContent = 'Copy'), 2000);
     });
   }
 </script>
 
 <style>
-  .start { padding-top: 0; }
   .step-number {
     display: flex;
     align-items: center;
@@ -143,7 +160,8 @@ cp .env.example .env
     border-radius: 16px;
     background: var(--bg-canvas);
   }
-  .code__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .code__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .code__label { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--text-muted); }
   .code__copy {
     min-height: 44px;
     padding: 4px 16px;
